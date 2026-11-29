@@ -146,6 +146,10 @@ Roles below describe ownership. The project's [SQLite contract](database/README.
 
 **First handoff:** Sketch the four menus and send the required database-operation signatures to the project lead. UI design can start before the schema is implemented.
 
+## Synthetic dataset
+
+Luke's generator and populated `database/seedbank.db` are available. See the [data-generation guide](docs/data-generation.md) for reproduction commands, record counts, fixed inputs, and query scenarios.
+
 ## Implementation baseline
 
 ### Run the provisional CLI
