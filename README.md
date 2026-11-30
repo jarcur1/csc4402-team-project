@@ -13,20 +13,13 @@ Install **Python 3.11 or later** with **SQLite 3.37 or later**. Unzip the code p
    python -m unittest discover -s tests -v
    ```
 
-2. **Run the five SQL queries on the included populated database.** The runner opens it read-only. Compare the results to [expected results](queries/expected_results.md).
-
-   ```sh
-   python queries/run_queries.py
-   ```
-
-3. **Regenerate the default dataset and compare the outputs.** The generator needs a new filename and refuses to overwrite existing files. Defaults are seed `4402` and reference date `2026-11-29`.
+2. **Regenerate the default dataset for the CLI demo.** The generator needs a new filename and refuses to overwrite existing files. Defaults are seed `4402` and reference date `2026-11-29`.
 
    ```sh
    python scripts/generate_data.py --database database/seedbank-demo.db
-   python queries/run_queries.py --database database/seedbank-demo.db
    ```
 
-4. **Try the application against the generated test database, not the included `database/seedbank.db`.** Choose `1` for inventory, `2` for germination, `3` for distributions, or `4` for grow-outs. Choose `0` to go back or exit. See the [interface guide](docs/application-interfaces.md) and the [CLI acceptance cases](INTEGRATION.md#3-exercise-all-four-cli-workflows).
+3. **Try the application against the generated test database, not the included `database/seedbank.db`.** Choose `1` for inventory, `2` for germination, `3` for distributions, or `4` for grow-outs. Choose `0` to go back or exit. See the [interface guide](docs/application-interfaces.md) and the [CLI acceptance cases](INTEGRATION.md#3-exercise-all-four-cli-workflows).
 
    ```sh
    python -m app.cli --database database/seedbank-demo.db
@@ -50,7 +43,7 @@ Install **Python 3.11 or later** with **SQLite 3.37 or later**. Unzip the code p
 
 ### Owen: Five test queries and expected results
 
-[SQL statements](queries/test_queries.sql), [Python runner](queries/run_queries.py), and [expected results](queries/expected_results.md).
+The five SQL queries, expected results, and run instructions are tracked in [Owen’s issue #6](https://github.com/jarcur1/csc4402-team-project/issues/6).
 
 ### Trey: Application interfaces
 

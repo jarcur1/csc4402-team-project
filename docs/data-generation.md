@@ -30,7 +30,18 @@ The generator inserts catalogs before their dependent records. It receives physi
 
 ## Query coverage
 
-The default demo inputs and exact ordered results are in [Expected query results](../queries/expected_results.md). These dataset features exercise the query boundaries:
+Suggested inputs for the default dataset are below. The germination threshold is a project demonstration value.
+
+| Parameter | Value and interpretation |
+| --- | --- |
+| Reference date | `2026-11-29`; overdue uses strictly earlier due dates |
+| Season start | `2026-06-02`, inclusive (reference minus 180 days) |
+| Season end | `2026-08-31`, exclusive (reference minus 90 days) |
+| Low-germination threshold | `0.80`; low means strictly below this fraction |
+| Traceability lot | `lot_id = 1` |
+| Latest-test ordering | `tested_on DESC, test_id DESC` |
+
+These dataset features exercise the query boundaries:
 
 | Scenario | Records to inspect |
 | --- | --- |

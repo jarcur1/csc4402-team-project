@@ -8,7 +8,7 @@ Run this on one clean checkout before submission. Record the tested commit, Pyth
 
 ## 2. Verify the five queries
 
-Follow the [root README](README.md#run-the-project) to run the queries on both the included database and the regenerated one. Compare every result, including row order, to [the expected results](queries/expected_results.md).
+Once [Owen’s queries and run instructions](https://github.com/jarcur1/csc4402-team-project/issues/6) land, run them on the included and regenerated databases before any CLI writes. Compare every result, including row order, to Owen’s documented results.
 
 | Done | Query | Acceptance case |
 | --- | --- | --- |
