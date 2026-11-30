@@ -1,7 +1,5 @@
 # Application interfaces
 
-**Status: Provisional.** The CLI is integrated with the SQLite contract in PR #8. Verification against the generated submission database is pending.
-
 | Workflow | Tasks |
 | --- | --- |
 | Lot intake and inventory | Receive lots, check on-hand balances, change lot location or state, and record stock corrections. Maintain crops, varieties, growers, and storage locations. |
@@ -13,18 +11,7 @@ Blank input cancels the current action. Deletion requires confirmation. The CLI 
 
 ## Launch
 
-Run from the checkout root with Python 3.11+ and SQLite 3.37+. To open the populated submission database when available:
-
-```powershell
-python -m app.cli --database database/seedbank.db
-```
-
-For a scratch database, initialize a new file and use that path instead. Add crop, variety, grower, and storage location records in the inventory menu, then add a member in the distribution menu.
-
-```powershell
-python -m app.db database/seedbank-local.db
-python -m app.cli --database database/seedbank-local.db
-```
+Follow the [root README](../README.md#run-the-project) to generate a disposable database and launch the CLI. For an empty scratch database, see the [SQLite contract](../database/README.md#initialize-and-check); add a crop, variety, grower, and storage location before intake, and add a member before posting a distribution.
 
 ## Interface illustrations
 

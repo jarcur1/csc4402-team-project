@@ -4,6 +4,8 @@ from contextlib import closing
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import subprocess
+import sys
 from unittest.mock import patch
 import unittest
 
@@ -31,6 +33,18 @@ class GeneratedDataTests(unittest.TestCase):
         self.assertEqual(self.snapshot(self.path), self.snapshot(repeated))
         self.assertNotEqual(self.snapshot(self.path), self.snapshot(different))
         generate_data.validate(self.conn)
+
+    def test_query_runner_matches_documented_results(self):
+        root = Path(__file__).resolve().parents[1]
+        queries = root / "queries"
+        expected = (queries / "expected_results.md").read_text(encoding="utf-8").split("```text\n", 1)[1].split("```", 1)[0]
+        for args in ([], ["--database", str(self.path)]):
+            with self.subTest(database=args or "included database"):
+                result = subprocess.run(
+                    [sys.executable, str(queries / "run_queries.py"), *args],
+                    cwd=self.directory, check=True, capture_output=True, text=True,
+                )
+                self.assertEqual(result.stdout, expected)
 
     def test_existing_file_is_preserved_and_failed_generation_is_removed(self):
         before = self.path.read_bytes()

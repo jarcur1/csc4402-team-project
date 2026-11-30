@@ -2,22 +2,13 @@
 
 Run this on one clean checkout before submission. Record the tested commit, Python and SQLite versions, fixed generator seed, reference date, query parameters, and the exact commands used. Compare query results before exercising CLI writes; use a disposable copy of the generated database for the CLI checks.
 
-## 1. Prepare the handoff
+## 1. Verify a fresh database
 
-- [ ] **Joseph and Jordan:** Review [PR #8](https://github.com/jarcur1/csc4402-team-project/pull/8). Confirm the [E-R diagram](design/er-diagram.pdf) matches the [SQLite contract](database/README.md), especially which lots count as available, which events deduct stock, and how replacement lots link to their grow-out. Resolve feedback before merging.
-- [ ] **Luke and Owen:** Agree on a fixed seed, reference date, low-germination threshold, season bounds, and sample lot ID. Ensure the dataset covers the positive and negative cases in the query table below. Record expected rows and ordering in `queries/expected_results.md`.
-- [ ] **Trey:** Map all four menus to `app/db.py`. Check that invalid counts, insufficient stock, and protected deletions produce understandable errors. Flag missing operations before the contract is finalized.
+- [ ] Run the tests and regenerate the dataset using the [root README](README.md#run-the-project). The generator must refuse to overwrite an existing database and report that SQLite integrity, foreign keys, and nonnegative stock passed.
 
-## 2. Build a fresh database
+## 2. Verify the five queries
 
-- [ ] From the repo root, run `python -m unittest discover -s tests -v`. All schema and inventory tests must pass, including rollback when the second line of a distribution fails.
-- [ ] Run Luke’s documented `scripts/generate_data.py` command with the agreed seed and reference date against a new path. Generate only synthetic records. Confirm it fails rather than overwrites a database at an existing path.
-- [ ] On the generated database, `PRAGMA integrity_check;` returns `ok`, `PRAGMA foreign_key_check;` returns no rows, and `SELECT lot_id FROM lot_stock WHERE on_hand_seeds < 0;` returns no rows.
-- [ ] Generate again at another new path with the same inputs. The five ordered query results must match on both databases; byte-for-byte database equality is not required.
-
-## 3. Verify the five queries
-
-Run `queries/test_queries.sql` using Owen’s documented command and compare each result, including ordering, to `queries/expected_results.md`.
+Follow the [root README](README.md#run-the-project) to run the queries on both the included database and the regenerated one. Compare every result, including row order, to [the expected results](queries/expected_results.md).
 
 | Done | Query | Acceptance case |
 | --- | --- | --- |
@@ -27,9 +18,9 @@ Run `queries/test_queries.sql` using Owen’s documented command and compare eac
 | ☐ | Members who received a selected lot | Show each matching recipient, date, and quantity; exclude lines from other lots even if they are in the same distribution. |
 | ☐ | Overdue grow-outs | Include open assignments due before the reference date. Exclude completed, cancelled, and open assignments due on or after that date. |
 
-## 4. Exercise all four CLI workflows
+## 3. Exercise all four CLI workflows
 
-Launch `app/cli.py` with Trey’s documented command against the disposable copy. Check the resulting rows and balances, not just the CLI messages.
+Launch the CLI with the [root README](README.md#run-the-project) against the disposable database. Check the resulting rows and balances, not just the CLI messages.
 
 | Done | Menu | Acceptance case |
 | --- | --- | --- |
@@ -41,7 +32,7 @@ Launch `app/cli.py` with Trey’s documented command against the disposable copy
 - [ ] Try deleting a referenced grower or other protected record. Confirm the CLI reports why it was rejected and leaves the record intact.
 - [ ] Save representative CLI output for the report, including the rejected distribution, and record any discrepancies with the tested commit and command.
 
-## 5. Verify the submission package
+## 4. Verify the submission package
 
 - [ ] **Team:** Confirm all five contributions are integrated and the report credits actual work. Assemble one PDF (maximum eight pages, single-column, single-spaced, 11-point Arial) with the E-R figure, relational schema, query outcomes, and CLI illustrations.
-- [ ] Package the populated database, schema, generator, SQL queries, CLI, tests, and exact run instructions in one ZIP. Unpack it into a clean folder and follow the included instructions against a fresh database before submitting.
+- [ ] From the final merged checkout, run `git archive --format=zip --output=../seed-bank-submission.zip HEAD` to package only committed files. Unzip it into a clean folder and follow the included README before uploading the ZIP and separate report PDF to Gradescope.

@@ -4,17 +4,11 @@ Luke's assignment part 3 supplies a reproducible synthetic dataset for the five 
 
 ## Generate and run
 
-From the repository root with Python 3.11+ and SQLite 3.37+ run the following command against a new output path. The committed `database/seedbank.db` already contains the default dataset, so use a different path to reproduce it.
-
-```powershell
-python scripts/generate_data.py --database database/seedbank-reproduced.db --seed 4402 --reference-date 2026-11-29
-python -m unittest discover -s tests -v
-python -m app.cli --database database/seedbank-reproduced.db
-```
+Follow the generation step in the [root README](../README.md#run-the-project) to reproduce the included `database/seedbank.db` at a new path.
 
 The generator refuses every existing output path, including an empty file. Its parent directory must exist. If generation fails after reserving a new path, its transaction rolls back and its incomplete output is removed. An existing database is preserved. Use a disposable copy for CLI writes so the submission database and query results stay reproducible.
 
-Defaults are output `database/seedbank.db`, seed `4402`, and reference date `2026-11-29`. These are initial handoff choices for Luke and Owen to confirm together. The date never comes from the system clock. Event dates are offsets from the reference date, so changing it moves the entire history. Future dates occur only as assignment due dates. A local `random.Random(seed)` controls synthetic identity labels and selected intake/distribution quantities. Fixed scenarios and insertion order preserve useful IDs across seeds. Matching inputs and code reproduce all ordered table records, as checked by the tests.
+The reference date never comes from the system clock. Changing it shifts the event dates; only assignment due dates fall after it. A local `random.Random(seed)` controls synthetic identity labels and selected quantities. Fixed scenarios and insertion order preserve useful IDs across seeds.
 
 ## Dataset summary
 
@@ -34,18 +28,9 @@ Defaults are output `database/seedbank.db`, seed `4402`, and reference date `202
 
 The generator inserts catalogs before their dependent records. It receives physical lots, records tests, posts multi-lot distributions, applies two signed corrections, and creates assignments through the shared API. Posted grow-out issues consume source stock even when cancelled. A completed assignment produces two distinct replacement lots. Stock comes from the existing views and triggers, with no separate editable balance.
 
-## Query handoff to Owen
+## Query coverage
 
-Suggested parameters for the default dataset follow. The low-germination threshold is a project demonstration value.
-
-| Parameter | Value and interpretation |
-| --- | --- |
-| Reference date | `2026-11-29`; overdue uses strictly earlier due dates |
-| Season start | `2026-06-02`, inclusive (reference minus 180 days) |
-| Season end | `2026-08-31`, exclusive (reference minus 90 days) |
-| Low-germination threshold | `0.80`; low means strictly below this fraction |
-| Traceability lot | `lot_id = 1` |
-| Latest-test ordering | `tested_on DESC, test_id DESC` |
+The default demo inputs and exact ordered results are in [Expected query results](../queries/expected_results.md). These dataset features exercise the query boundaries:
 
 | Scenario | Records to inspect |
 | --- | --- |
@@ -62,12 +47,10 @@ Suggested parameters for the default dataset follow. The low-germination thresho
 | Terminal assignments | ID 5 is completed and ID 6 cancelled, both with past due dates and posted issues. Neither is overdue. |
 | Replacement harvest | Lots 11 and 12 link to assignment 5. Source lot 8 retains 925 seeds after three 25-seed issues. |
 
-Other default variety balances are Provider 1085, Roma 100, Black Seeded Simpson 1325, and Buttercrunch 1355. Cherokee Purple, California Wonder, and Jalapeno each have zero available. Seed changes can alter Blue Lake and Provider balances and seasonal totals. Owen owns the final five SQL queries and their exact expected result tables.
+Changing the seed can change the Blue Lake and Provider balances and seasonal totals.
 
 ## Verification and report contribution
 
-The generated database passes `PRAGMA integrity_check` with `ok`, `PRAGMA foreign_key_check` with no rows, and the negative-stock check with no rows. Generation validates these before committing. The seven generator tests additionally check identical records across repeated runs, different seeded records, existing-file preservation, failure cleanup, a shifted reference date, and the query scenarios above. The nine original database tests also pass.
-
-Verified using Python 3.14.6 and SQLite 3.53.2. Run the documented test command to repeat all 16 checks. Final integration with Owen's executable queries and Trey's full CLI demonstration remains a shared submission step.
+Before committing, the generator checks database integrity, foreign keys, and nonnegative stock. The tests also verify reproducibility, safe output handling, date shifts, and query scenarios.
 
 For the report, the dataset uses deliberately constructed scenarios alongside seeded variation so meaningful cases recur in every run. The generator uses a fixed reference date, maintains valid foreign keys and event chronology, and lets the shared database operations enforce stock deductions and transaction integrity. All names and records are synthetic. The populated database, generator, and documented inputs allow a teammate to reproduce the same records and query outcomes.

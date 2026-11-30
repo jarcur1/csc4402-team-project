@@ -2,11 +2,10 @@
 
 ## Initialize and check
 
-Run these from the repository root with Python 3.11+ and SQLite 3.37+ (the version linked to Python is available as `sqlite3.sqlite_version`). No third-party packages are required.
+For the populated database, queries, and tests, see the [root README](../README.md#run-the-project). To create an empty database for development, run from the repository root:
 
 ```sh
 python -m app.db database/seedbank-local.db
-python -m unittest discover -s tests -v
 ```
 
 The initialization command refuses an existing path. `seedbank-local.db` is a scratch database; `database/seedbank.db` is reserved for the populated submission. The integrity tests create their own databases. For code that initializes a new database, call `db.initialize(conn)` on an idle connection; use `with contextlib.closing(db.connect(path)) as conn:` to close it.
