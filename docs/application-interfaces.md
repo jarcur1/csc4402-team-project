@@ -1,6 +1,6 @@
 # Application interfaces
 
-**Status: Provisional.** The CLI is integrated with the SQLite contract in PR #8. Verification against the generated submission database is pending.
+All four workflows were verified on a disposable copy of the populated submission database from commit `69e9144` with Python 3.12.14 and SQLite 3.53.1. The checks covered inventory holds, germination samples, distribution rollback, linked replacement harvests, and protected grower deletion.
 
 | Workflow | Tasks |
 | --- | --- |
@@ -13,10 +13,11 @@ Blank input cancels the current action. Deletion requires confirmation. The CLI 
 
 ## Launch
 
-Run from the checkout root with Python 3.11+ and SQLite 3.37+. To open the populated submission database when available:
+Run from the checkout root with Python 3.11+ and SQLite 3.37+. Use a disposable copy for any demonstration that changes records:
 
 ```powershell
-python -m app.cli --database database/seedbank.db
+Copy-Item database/seedbank.db database/seedbank-demo.db
+python -m app.cli --database database/seedbank-demo.db
 ```
 
 For a scratch database, initialize a new file and use that path instead. Add crop, variety, grower, and storage location records in the inventory menu, then add a member in the distribution menu.
