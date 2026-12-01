@@ -33,7 +33,7 @@ Install **Python 3.11 or later** with **SQLite 3.37 or later**. Unzip the code p
 
 [Editable diagram](design/er-diagram.drawio), [PDF figure](design/er-diagram.pdf), and [entity dictionary](design/er-model.md).
 
-### Project lead: Relational schema and inventory integrity
+### Jordan: Relational schema and inventory integrity
 
 [SQLite schema](database/schema.sql), [database contract](database/README.md), [shared operations](app/db.py), and [integrity tests](tests/test_db.py).
 
@@ -49,4 +49,3 @@ The five SQL queries, expected results, and run instructions are tracked in [Owe
 
 [CLI](app/cli.py) and [application interface guide](docs/application-interfaces.md).
 
-The [integration checklist](INTEGRATION.md) covers final verification and packaging. Background sources: Seed Savers Exchange’s [community seed-bank guide](https://shop.seedsavers.org/site/pdf/Start-Seed-Bank.pdf) and [seed regeneration overview](https://seedsavers.org/the-seed-regeneration-process/).
